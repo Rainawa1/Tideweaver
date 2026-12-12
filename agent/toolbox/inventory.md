@@ -1,4 +1,4 @@
-# 工具清单（镜像 `tideweaver:v1` 实测版本）
+# 工具清单（镜像 `tideweaver:v1`；版本以核对命令为准）
 
 > 只写"怎么调"和"本镜像的坑"；不写该拿它打什么。
 
@@ -16,11 +16,21 @@
 | 库 | 版本 | 最小示例 |
 |---|---|---|
 | pwntools | 4.15.1 | `from pwn import *; r=remote(host,port); r.sendline(b"x")` |
-| pycryptodome | 4.7.0 | `from Crypto.Util.number import *; from Crypto.Cipher import AES` |
-| z3-solver | 5.5.0 | `from z3 import *; s=Solver(); x=Int('x'); s.add(x>3); s.check()` |
-| requests | 2.34.2 | `requests.get(url, timeout=10, verify=False)` |
+| pycryptodome | 见核对 | `from Crypto.Util.number import *; from Crypto.Cipher import AES` |
+| z3-solver | 见核对 | `from z3 import *; s=Solver(); x=Int('x'); s.add(x>3); s.check()` |
+| requests | 见核对 | `requests.get(url, timeout=10, verify=False)` |
 
 > 无 `pycryptodomex`、无 `sympy`、无 `gmpy2`。大整数用 python 原生 `int`。
+
+### 版本核对（唯一可信来源）
+
+```bash
+python3 -m pip show pwntools pycryptodome z3-solver requests | rg '^(Name|Version):'
+node --version && npm --version && (pi --version 2>/dev/null || pi -v)
+gdb --version | head -1
+```
+
+> 表里没写死版本的库，一律以这条命令在镜像内的输出为准；不要凭记忆补版本号。
 
 ## HTTP / 网络
 
