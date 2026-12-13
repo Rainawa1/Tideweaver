@@ -72,6 +72,30 @@ for t in ssh scp rsync r2 ghidra one_gadget seccomp-tools ropper masscan gobuste
   fi
 done
 
+say "== smoke (execute once) =="
+smoke() {
+  desc="$1"; shift
+  if timeout 20 "$@" >/dev/null 2>&1; then
+    say "ok   $desc"
+  else
+    say "FAIL $desc"
+    fail=$((fail + 1))
+  fi
+}
+smoke "gcc --version" gcc --version
+smoke "g++ --version" g++ --version
+smoke "make --version" make --version
+smoke "qemu-i386 --version" qemu-i386 --version
+smoke "qemu-x86_64 --version" qemu-x86_64 --version
+smoke "nmap --version" nmap --version
+smoke "sqlmap --version" sqlmap --version
+smoke "ffuf -V" ffuf -V
+smoke "7z --help" 7z --help
+smoke "sqlite3 --version" sqlite3 --version
+smoke "openssl version" openssl version
+smoke "binwalk --help" binwalk --help
+smoke "python imports" python3 -c "import pwn, Crypto, z3, requests, capstone"
+
 say "== summary =="
 if [ "$fail" -eq 0 ]; then
   say "all checks passed"

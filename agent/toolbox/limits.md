@@ -14,6 +14,8 @@
 | **工作目录** | `/workspace`；`state.json` / `board/` / `notes/` 都在这 | 大文件路径：`<uc>/artifacts/` |
 | **进程会被强杀** | 单题到点由外部 kill | 事实：未落盘内容会丢失 |
 
+> **3GiB 口径**：平台上限是**上传的 tar.gz 包**，不是 `docker image inspect .Size`（未压缩）。用 `docker save <tag> | gzip -9 | wc -c` 或 `ops/build.sh` 判定。
+
 ## 平台语义（容易踩的）
 
 | 现象 | 含义 |

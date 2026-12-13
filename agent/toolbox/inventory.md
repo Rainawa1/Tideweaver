@@ -19,7 +19,7 @@
 |---|---|---|
 | pwntools | 4.15.1 | `from pwn import *; r=remote(host,port); r.sendline(b"x")` |
 | pycryptodome | 4.7.0 | `from Crypto.Util.number import *; from Crypto.Cipher import AES` |
-| z3-solver | 5.5.0 | `from z3 import *; s=Solver(); x=Int('x'); s.add(x>3); s.check()` |
+| z3-solver | 5.5.0.0 | `from z3 import *; s=Solver(); x=Int('x'); s.add(x>3); s.check()` |
 | requests | 2.34.2 | `requests.get(url, timeout=10, verify=False)` |
 
 > 无 `pycryptodomex`、无 `sympy`、无 `gmpy2`。大整数用 python 原生 `int`。
@@ -44,9 +44,11 @@
 | ropgadget | `import ropgadget` | gadget（CLI 见上） |
 | unicorn | `import unicorn` | 模拟执行 |
 
+> capstone 固定 `<6`：bookworm 的 binwalk 依赖 5.x API；capstone 6 把 `CS_ARCH_ARM64` 改名，会把 binwalk 弄坏。
+
 ### 版本核对（唯一可信来源）
 
-一键自查：`bash /opt/agent/toolbox/verify.sh`（只读；缺失项退出码非 0）。
+一键自查（镜像内）：`bash /opt/agent/toolbox/verify.sh`；宿主机用 `docker run --rm --entrypoint bash tideweaver:v2 /opt/agent/toolbox/verify.sh`（只读；缺失项或冒烟失败退出码非 0）。
 
 ```bash
 python3 -m pip show pwntools pycryptodome z3-solver requests | rg '^(Name|Version):'
@@ -54,7 +56,7 @@ node --version && npm --version && (pi --version 2>/dev/null || pi -v)
 gdb --version | head -1
 ```
 
-> 以上版本来自原清单；如与镜像内 `verify.sh` 输出不一致，以镜像为准并回填本表。
+> 以上为 2026-12-13 镜像实测（`tideweaver:v2`）；如与镜像内 `verify.sh` 输出不一致，以镜像为准并回填本表。
 
 ## HTTP / 网络
 
@@ -89,21 +91,21 @@ gdb --version | head -1
 
 | 工具 | 版本 | 最小示例 | 备注 |
 |---|---|---|---|
-| gcc / g++ | bookworm | `gcc -O2 -o a a.c` | 编译 C/C++ |
-| make | bookworm | `make -j2` | — |
-| qemu-i386 / qemu-x86_64 | bookworm | `qemu-i386 ./bin32` | 跑 32 位/跨架构 ELF |
+| gcc / g++ | 12.2.0 | `gcc -O2 -o a a.c` | 编译 C/C++ |
+| make | 4.3 | `make -j2` | — |
+| qemu-i386 / qemu-x86_64 | 7.2.22 | `qemu-i386 ./bin32` | 跑 32 位/跨架构 ELF |
 | 32 位库 | libc6-i386 / lib32z1 / lib32stdc++6 | `qemu-i386 /bin/true` | 32 位动态链接依赖 |
 
 ## Web / 服务
 
 | 工具 | 版本 | 最小示例 | 备注 |
 |---|---|---|---|
-| nmap | bookworm | `nmap -sV -p- HOST` | 端口/服务识别 |
-| sqlmap | bookworm | `sqlmap -u URL --batch` | SQLi |
+| nmap | 7.93 | `nmap -sV -p- HOST` | 端口/服务识别 |
+| sqlmap | 1.7.2 | `sqlmap -u URL --batch` | SQLi |
 | ffuf | 2.1.0 | `ffuf -u URL/FUZZ -w wordlist.txt` | 镜像内无自带字典 |
-| sqlite3 | bookworm | `sqlite3 db.sqlite '.tables'` | — |
-| openssl | bookworm | `openssl s_client -connect HOST:443` | — |
-| binwalk | bookworm | `binwalk ./firmware.bin` | 固件/嵌套文件 |
+| sqlite3 | 3.40.1 | `sqlite3 db.sqlite '.tables'` | — |
+| openssl | 3.0.22 | `openssl s_client -connect HOST:443` | — |
+| binwalk | 2.3.4 | `binwalk ./firmware.bin` | 依赖 capstone 5.x；pip 侧已钉 `<6` |
 
 ## 文本 / 文件
 
@@ -114,7 +116,7 @@ gdb --version | head -1
 | file | 5.44 | `file ./sample` |
 | unzip | 6.00 | `unzip -o a.zip -d out/` |
 | xxd | vim-common | `xxd -l 64 ./bin` |
-| 7z | p7zip-full | `7z x a.7z -oout/` |
+| 7z | 26.02（p7zip 16.02） | `7z x a.7z -oout/` |
 
 ## 进程 / 会话
 
