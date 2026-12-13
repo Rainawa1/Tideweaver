@@ -31,6 +31,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       gdb binutils strace ltrace patchelf \
       netcat-openbsd socat dnsutils iproute2 \
       nodejs npm \
+      gcc g++ make libc6-dev \
+      qemu-user libc6-i386 lib32z1 lib32stdc++6 \
+      nmap sqlmap binwalk sqlite3 openssl p7zip-full \
     && rm -rf /var/lib/apt/lists/*
 
 # ① Node 22 LTS（覆盖 /usr/bin/node 18）：pi@1.6.1 要求 >=22.19.0
@@ -60,6 +63,18 @@ RUN npm i -g @earendil-works/pi-coding-agent@1.6.1 \
 RUN node -e "const m=require('node:module'); if(typeof m.enableCompileCache!=='function'){console.error('node 缺少 enableCompileCache，pi 会崩'); process.exit(1)} console.log('node ok', process.version)" \
     && node -e "console.log('pi', require('/usr/local/lib/node_modules/@earendil-works/pi-coding-agent/package.json').version)" \
     && command -v pi
+
+# ffuf：Debian 未打包，构建期下静态二进制（运行期无外网）
+ARG FFUF_VERSION=2.1.0
+RUN curl -fsSL "https://github.com/ffuf/ffuf/releases/download/v${FFUF_VERSION}/ffuf_${FFUF_VERSION}_linux_amd64.tar.gz" \
+      -o /tmp/ffuf.tgz \
+    && tar -xzf /tmp/ffuf.tgz -C /usr/local/bin ffuf \
+    && chmod +x /usr/local/bin/ffuf \
+    && rm -f /tmp/ffuf.tgz
+
+# 工具链自检：缺一个就构建失败
+RUN command -v gcc g++ make qemu-i386 nmap sqlmap binwalk ffuf 7z sqlite3 openssl \
+    && python3 -c "import pwn, Crypto, z3, requests"
 
 # pi 在容器里不需要 Git Bash（Linux 原生），但保留 powershell 兜底无意义，故用默认工具
 
