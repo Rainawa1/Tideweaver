@@ -9,7 +9,11 @@
 | **无 web_search** | 平台禁用 | 信息源仅有题面、附件、黑板事实 |
 | **无 MCP 解题通道** | 平台明确不提供；`/mcp` 只服务产品面 | 解题通道只有 `solver.py`（HTTP） |
 | **无 pwndbg / gef** | `gdb` 是裸的 | `gdb -q -batch -ex ...` 可用 |
-| **无 32 位运行库** | 32 位 ELF 运行时 `Exec format error` | 事实：无法直接执行 32 位 ELF |
+| **无 qemu / 32 位运行库** | `qemu-x86_64` 不存在；32 位 ELF 运行时 `Exec format error` | 只能跑 x86_64；32 位只能静态分析 |
+| **无 ssh / scp / rsync** | `ssh` → command not found | 文件传输走附件/平台，连接只用 HTTP 与 `solver.py` |
+| **无重型逆向 GUI** | 无 `r2` / `ghidra` / `ida` / `binwalk` | 可用 `objdump` / `readelf` / `gdb` / `capstone` |
+| **无 Ruby 逆向工具** | 无 `one_gadget` / `seccomp-tools` / `ropper` | 可用 `ROPgadget`（pwntools 自带） |
+| **无常见扫描/爆破器** | 无 `masscan` / `sqlmap` / `ffuf` / `gobuster` / `nuclei` / `hydra` / `john` / `hashcat` | Web 用 `curl` / `requests`；端口用 `nc` / `socat` |
 | **工作目录** | `/workspace`；`state.json` / `board/` / `notes/` 都在这 | 大文件路径：`<uc>/artifacts/` |
 | **进程会被强杀** | 单题到点由外部 kill | 事实：未落盘内容会丢失 |
 

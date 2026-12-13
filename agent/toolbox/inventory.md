@@ -10,6 +10,8 @@
 | node | 22.24.0 | `node` | pi 的运行时要 ≥22.19 |
 | npm | 10.9.9 | `npm` | **离线不可装包**，仅 `npm ls -g` 查已装 |
 | pi | 1.6.1 | `pi -p "..."` | 模型入口；容器内已配好 key 时可直接调 |
+| pip3 | 随 get-pip | `pip3 show pwntools` | 只能查已装；无外网，`pip3 install` 不可用 |
+| python3 stdlib | 3.11.2 | `import socket, ctypes, base64, hashlib, itertools, json, subprocess` | 无需安装 |
 
 ## Python 库（已装，直接 import）
 
@@ -21,6 +23,26 @@
 | requests | 2.34.2 | `requests.get(url, timeout=10, verify=False)` |
 
 > 无 `pycryptodomex`、无 `sympy`、无 `gmpy2`。大整数用 python 原生 `int`。
+
+## pwntools CLI（已随 pwntools 安装）
+
+| 命令 | 最小示例 | 用途 |
+|---|---|---|
+| pwn checksec | `pwn checksec ./bin` | 查 PIE/NX/Canary/RELRO |
+| pwn cyclic | `pwn cyclic 200` | 生成/查找偏移 |
+| pwn asm | `pwn asm -c amd64 'nop'` | 汇编 |
+| pwn disasm | `pwn disasm -c amd64 '90'` | 反汇编 |
+| pwn shellcraft | `pwn shellcraft -l` | 列 shellcode 模板 |
+| ROPgadget | `ROPgadget --binary ./bin --only "pop\|ret"` | gadget 搜索 |
+
+## pwntools 依赖库（已装，可 import）
+
+| 库 | import | 用途 |
+|---|---|---|
+| capstone | `import capstone` | 反汇编 |
+| pyelftools | `from elftools.elf.elffile import ELFFile` | ELF 解析 |
+| ropgadget | `import ropgadget` | gadget（CLI 见上） |
+| unicorn | `import unicorn` | 模拟执行 |
 
 ### 版本核对（唯一可信来源）
 
@@ -43,7 +65,11 @@ gdb --version | head -1
 | nc | openbsd | `nc -vz HOST PORT` | 默认无 `-e`；反弹 shell 需要 `-c` 或改用 socat |
 | socat | 1.8 | `socat - TCP:HOST:PORT` | 更稳的连接/转发工具 |
 | dig | bind9 | `dig +short HOST` | DNS 走容器内解析器 |
+| host / nslookup | bind9 | `host HOST` / `nslookup HOST` | 与 dig 同属 dnsutils |
 | ip | iproute2 | `ip -brief addr` | 查本机地址/路由 |
+| ss | iproute2 | `ss -lntup` | 查监听端口/连接 |
+
+> HTTPS 信任库由 `ca-certificates` 提供；curl/wget 可访问 https 题目地址。
 
 ## 二进制 / 逆向
 
@@ -56,6 +82,8 @@ gdb --version | head -1
 | patchelf | 0.14.3 | `patchelf --print-interpreter ./bin` | 改 interpreter/rpath |
 | strace | 6.1 | `strace -f -e trace=network ./bin` | 观察系统调用 |
 | ltrace | 0.7.3 | `ltrace -f ./bin` | 库调用（对静态链接程序无效） |
+| as / ld | binutils 2.40 | `as --version`; `ld --version` | 汇编/链接；`pwn.asm()` 依赖 `as` |
+| nm / objcopy / strip / addr2line | 2.40 | `nm -an ./bin`; `addr2line -e ./bin 0xADDR` | 符号、改二进制、定位崩溃 |
 
 ## 文本 / 文件
 
@@ -74,6 +102,8 @@ gdb --version | head -1
 | tmux | 3.3a | `tmux new -d -s work 'bash'` | 长任务放这里，别阻塞当前轮 |
 | ps / procps | — | `ps aux \| rg python` | — |
 | git | 2.39.5 | `git status` | 无远端，仅本地 |
+| pgrep / pkill | procps | `pgrep -af python`; `pkill -f name` | — |
+| free / top | procps | `free -h`; `top -b -n1 \| head` | — |
 
 ## 本仓库自带
 
