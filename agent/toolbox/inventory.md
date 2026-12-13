@@ -85,6 +85,26 @@ gdb --version | head -1
 | as / ld | binutils 2.40 | `as --version`; `ld --version` | 汇编/链接；`pwn.asm()` 依赖 `as` |
 | nm / objcopy / strip / addr2line | 2.40 | `nm -an ./bin`; `addr2line -e ./bin 0xADDR` | 符号、改二进制、定位崩溃 |
 
+## 编译 / 运行
+
+| 工具 | 版本 | 最小示例 | 备注 |
+|---|---|---|---|
+| gcc / g++ | bookworm | `gcc -O2 -o a a.c` | 编译 C/C++ |
+| make | bookworm | `make -j2` | — |
+| qemu-i386 / qemu-x86_64 | bookworm | `qemu-i386 ./bin32` | 跑 32 位/跨架构 ELF |
+| 32 位库 | libc6-i386 / lib32z1 / lib32stdc++6 | `qemu-i386 /bin/true` | 32 位动态链接依赖 |
+
+## Web / 服务
+
+| 工具 | 版本 | 最小示例 | 备注 |
+|---|---|---|---|
+| nmap | bookworm | `nmap -sV -p- HOST` | 端口/服务识别 |
+| sqlmap | bookworm | `sqlmap -u URL --batch` | SQLi |
+| ffuf | 2.1.0 | `ffuf -u URL/FUZZ -w wordlist.txt` | 镜像内无自带字典 |
+| sqlite3 | bookworm | `sqlite3 db.sqlite '.tables'` | — |
+| openssl | bookworm | `openssl s_client -connect HOST:443` | — |
+| binwalk | bookworm | `binwalk ./firmware.bin` | 固件/嵌套文件 |
+
 ## 文本 / 文件
 
 | 工具 | 版本 | 最小示例 |
@@ -94,6 +114,7 @@ gdb --version | head -1
 | file | 5.44 | `file ./sample` |
 | unzip | 6.00 | `unzip -o a.zip -d out/` |
 | xxd | vim-common | `xxd -l 64 ./bin` |
+| 7z | p7zip-full | `7z x a.7z -oout/` |
 
 ## 进程 / 会话
 

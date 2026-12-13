@@ -53,7 +53,7 @@ PY
 fi
 
 say "== required tools =="
-for t in curl wget jq file unzip xxd rg tmux git gdb as ld nm ar strip objcopy addr2line size strace ltrace patchelf nc socat dig host nslookup ip ss pgrep pkill free top python3 pip3 node npm pi ROPgadget; do
+for t in curl wget jq file unzip xxd rg tmux git gdb as ld nm ar strip objcopy addr2line size strace ltrace patchelf nc socat dig host nslookup ip ss pgrep pkill free top python3 pip3 node npm pi ROPgadget gcc g++ cc make qemu-i386 qemu-x86_64 nmap sqlmap ffuf 7z sqlite3 openssl binwalk; do
   if have "$t"; then
     say "ok   $t"
   else
@@ -63,7 +63,7 @@ for t in curl wget jq file unzip xxd rg tmux git gdb as ld nm ar strip objcopy a
 done
 
 say "== expected absent (inventory.md) =="
-for t in nmap gcc g++ cc make ssh scp rsync qemu-x86_64 r2 ghidra binwalk one_gadget seccomp-tools ropper; do
+for t in ssh scp rsync r2 ghidra one_gadget seccomp-tools ropper masscan gobuster nuclei hydra john hashcat; do
   if have "$t"; then
     say "UNEXPECTED $t"
     fail=$((fail + 1))
