@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# 只读检查：核对 toolbox 清单与镜像实际能力。不安装、不联网、不修改文件。
+set -u
+
+fail=0
+have() { command -v "$1" >/dev/null 2>&1; }
+say() { printf '%s\n' "$*"; }
+
+say "== system =="
+if [ -r /etc/os-release ]; then
+  . /etc/os-release
+  say "os: ${PRETTY_NAME:-unknown}"
+else
+  say "os: unknown"
+fi
+say "arch: $(uname -m)"
+say "python: $(python3 -V 2>&1 || echo missing)"
+say "node: $(node --version 2>&1 || echo missing)"
+say "npm: $(npm --version 2>&1 || echo missing)"
+say "pi: $(pi --version 2>&1 || pi -v 2>&1 || echo missing)"
+
+say "== python packages =="
+if have python3; then
+  python3 -m pip show pwntools pycryptodome z3-solver requests 2>/dev/null | grep -E '^(Name|Version):' || say "pip show: no output"
+  python3 - <<'PY'
+mods = [("pwn", "pwntools"), ("Crypto", "pycryptodome"), ("z3", "z3-solver"), ("requests", "requests")]
+for mod, name in mods:
+    try:
+        __import__(mod)
+        print(f"import {mod}: ok ({name})")
+    except Exception as exc:
+        print(f"import {mod}: FAIL ({exc})")
+PY
+else
+  say "python3 missing"
+  fail=$((fail + 1))
+fi
+
+say "== required tools =="
+for t in curl wget jq file unzip xxd rg tmux git gdb as ld strace ltrace patchelf nc socat dig ip python3 node npm pi; do
+  if have "$t"; then
+    say "ok   $t"
+  else
+    say "MISS $t"
+    fail=$((fail + 1))
+  fi
+done
+
+say "== expected absent (inventory.md) =="
+for t in nmap gcc g++ cc make; do
+  if have "$t"; then
+    say "UNEXPECTED $t"
+    fail=$((fail + 1))
+  else
+    say "ok   $t absent"
+  fi
+done
+
+say "== summary =="
+if [ "$fail" -eq 0 ]; then
+  say "all checks passed"
+else
+  say "failures: $fail"
+fi
+exit "$fail"

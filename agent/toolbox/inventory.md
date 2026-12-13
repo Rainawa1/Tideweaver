@@ -24,6 +24,8 @@
 
 ### 版本核对（唯一可信来源）
 
+一键自查：`bash /opt/agent/toolbox/verify.sh`（只读；缺失项退出码非 0）。
+
 ```bash
 python3 -m pip show pwntools pycryptodome z3-solver requests | rg '^(Name|Version):'
 node --version && npm --version && (pi --version 2>/dev/null || pi -v)
