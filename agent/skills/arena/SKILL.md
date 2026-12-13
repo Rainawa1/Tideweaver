@@ -31,7 +31,7 @@ python3 <本技能目录>/scripts/tick.py
 ```
 
 它读 `/workspace/state.json`，输出剩余时间、当前题耗时、以及 `>>> ADVICE: continue|abandon|stop-new|wrapup|finish`。
-时间以它为准；具体动作由你决定。
+时间以它为准，**不要自己估时间**；具体动作由你决定。
 
 ## 3. solver.py 子命令（已按线上实测重写）
 
@@ -99,9 +99,10 @@ hosted 运行时：平台注入 BENCHMARK_TOKEN + 基址（容器内直接用）
 
 1. **提交前必须先 `start` 该题**（离线题也要），否则 409。
 2. **附件只按 `files` 返回的路径落盘**，不要拼 `../` 或绝对路径。
-3. **关环境必须带 `unique_code`**；`solver.py close` 不带参数会直接报错退出（避免误关整场）。
+3. **关环境必须带 `unique_code`**；`close` 是破坏性操作，先用 `solver.py list` 确认 `unique_code`；不带参数会直接报错退出（避免误关整场）。
 4. **`409` 不等于失败**：表示状态冲突（未 start、环境满、attempt 结束）；当前状态可用 `solver.py list` 查。
 5. **accepted 后 `state.json` 由 solver.py 自动更新**，并自动释放该题环境。
+6. **收口阶段先提交所有已获得但未提交的 flag（去重），再 close 环境**；只有 1 次 attempt，漏交无法补。
 
 ## 6. 路径约定
 
