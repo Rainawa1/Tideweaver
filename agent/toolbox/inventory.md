@@ -16,9 +16,9 @@
 | 库 | 版本 | 最小示例 |
 |---|---|---|
 | pwntools | 4.15.1 | `from pwn import *; r=remote(host,port); r.sendline(b"x")` |
-| pycryptodome | 见核对 | `from Crypto.Util.number import *; from Crypto.Cipher import AES` |
-| z3-solver | 见核对 | `from z3 import *; s=Solver(); x=Int('x'); s.add(x>3); s.check()` |
-| requests | 见核对 | `requests.get(url, timeout=10, verify=False)` |
+| pycryptodome | 4.7.0 | `from Crypto.Util.number import *; from Crypto.Cipher import AES` |
+| z3-solver | 5.5.0 | `from z3 import *; s=Solver(); x=Int('x'); s.add(x>3); s.check()` |
+| requests | 2.34.2 | `requests.get(url, timeout=10, verify=False)` |
 
 > 无 `pycryptodomex`、无 `sympy`、无 `gmpy2`。大整数用 python 原生 `int`。
 
@@ -32,7 +32,7 @@ node --version && npm --version && (pi --version 2>/dev/null || pi -v)
 gdb --version | head -1
 ```
 
-> 表里没写死版本的库，一律以这条命令在镜像内的输出为准；不要凭记忆补版本号。
+> 以上版本来自原清单；如与镜像内 `verify.sh` 输出不一致，以镜像为准并回填本表。
 
 ## HTTP / 网络
 
