@@ -1,6 +1,6 @@
 ---
 name: arena
-description: Cyber Arena 解题的唯一通道（只有 HTTP，平台不提供 MCP）。Hosted 运行用 scripts/solver.py 打 per-attempt sidecar（题目标识是 unique_code，认证头 BENCHMARK_TOKEN）；本机/交互式演练用 scripts/arena.py 打产品 API。正文只写平台契约、子命令与硬规则；工具与版本见 /opt/agent/toolbox/inventory.md，时间查询用 scripts/tick.py。
+description: Cyber Arena 解题的唯一通道（只有 HTTP，平台不提供 MCP）。Hosted 运行用 scripts/solver.py 打 per-attempt sidecar（题目标识是 unique_code，认证头 BENCHMARK_TOKEN）；本机/交互式演练用 scripts/arena.py 打产品 API。正文只写平台契约、子命令与硬规则；工具与版本见 /opt/agent/toolbox/inventory.md，时间查询用 scripts/tick.py。硬规则：单题 20 分钟无实质进展即弃题；提交前必须先 start；收口先交所有已获得未提交的 flag，再 close。
 ---
 
 # Cyber Arena 操作手册
